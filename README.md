@@ -1,14 +1,9 @@
-# `gtrace` - Go tracing library
-
 [![Go Reference](https://pkg.go.dev/badge/github.com/jaypipes/gtrace.svg)](https://pkg.go.dev/github.com/jaypipes/gtrace)
-[![Go Report Card](https://goreportcard.com/badge/github.com/jaypipes/gtrace)](https://goreportcard.com/report/github.com/jaypipes/gtrace)
-[![Build Status](https://github.com/jaypipes/gtrace/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jaypipes/gtrace/actions)
-[![Contributor Covenant](https://img.shields.io/badge/Contributor%20Covenant-2.1-4baaaa.svg)](CODE_OF_CONDUCT.md)
 
 `gtrace` is a Go library providing super-simple thread-safe profiling for
 performance and timing metrics of Go code.
 
-## Usage
+# Usage
 
 Simply import the `github.com/jaypipes/gtrace` package in the Go code you wish
 to profile and instantiate a new `gtrace.Trace` object by calling
@@ -72,5 +67,11 @@ func main() {
 Example output:
 
 ```
-
+Trace summary:
++-------+--------------+--------------+-----------+-----------+----------+------------+----------+
+| INDEX |     SPAN     |   ELAPSED    | TIME RANK | START MEM | END MEM  |  +/- MEM   | MEM RANK |
++-------+--------------+--------------+-----------+-----------+----------+------------+----------+
+|     0 | createMatrix | 24.894554ms  |         2 | 398.7 KiB | 13.0 MiB | ▲ 12.6 MiB |        1 |
+|     1 | sleep        | 2.000394563s |         1 | 13.0 MiB  | 13.0 MiB | ▲ 688 B    |        2 |
++-------+--------------+--------------+-----------+-----------+----------+------------+----------+
 ```
